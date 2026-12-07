@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "scripts": [
+    {
+      "script": "i-am-a-shell-script-and-i-must-scream.sh",
+      "cadence": {
+        "minute": "*/1",
+        "hour": "*"
+      }
+    },
+    {
+      "script": "shu.sh",
+      "cadence": {
+        "minute": "0",
+        "hour": "0-8/2,10-12,14",
+        "day": "*",
+        "month": "*",
+        "weekday": "*"
+      }
+    }
+  ]
+}
