@@ -1,5 +1,7 @@
 # Cron Service
 
+[![status-badge](https://build.redpencil.io/api/badges/2789/status.svg?events=push%2Crelease)](https://build.redpencil.io/repos/2789)
+
 This service allows you to specify code that has to be run at a scheduled time interval.
 
 **WARNING: EXPERIMENTAL**. This service is currently under development and the API may
@@ -38,11 +40,11 @@ executing the following command:
 ```sh
 mkdir -p config/cron/scripts
 ```
-Then,add the following YAML snippet to your application's `docker-compose.yml`:
+Then, add the following YAML snippet to your application's `docker-compose.yml`:
 ```yaml
 services:
   cron:
-    image: "?" # image does not exist yet
+    image: redpencil/cron:0.1.0
     volumes:
       - ./config/cron/:/config
 ```
@@ -100,7 +102,7 @@ maintainers, you may want to do the following procedure if you change the Linux 
 Docker image.
 
 A simple way to test if the underlying `crond` works is to add a script file
-(such as `config/cron/scripts/test.sh`) that writes the current time to `/tmp/<some-file-name>`, _e.g.,
+(such as `config/cron/scripts/test.sh`) that writes the current time to `/tmp/<some-file-name>`, _e.g._,
 ```bash
 #!/bin/bash
 echo "It is $(date +%H:%M), time for coffee." >> /tmp/test-cron-log"
@@ -108,7 +110,7 @@ echo "It is $(date +%H:%M), time for coffee." >> /tmp/test-cron-log"
 Then, mark it as executable with `chmod +x test.sh` and add this lin e to the `"scripts"` key in the
 configuration file:
 ```json
-{ scripts: "test.sh", "cadence": { "minute": "*/1", "hour": "*" } }
+{ "scripts": "test.sh", "cadence": { "minute": "*/1", "hour": "*" } }
 ```
 You can then tail the file in the container from your host with the following command:
 ```bash
@@ -143,9 +145,9 @@ executed.
 #### Cadence Format
 
 The value associated to `"cadence"` is an object where all values follow the format that `crond`
-uses for specifying time entries (*cf.,* `man 5 crontab`, with the exception of `~` and `@` syntax
-which is not supported by the parser in `cron-service` as this can vary between `crond`
-implementations). In brief, the grammar allows you to write the following:
+uses for specifying time entries (*cf.,* `man 5 crontab`, with the exception of named months and
+days, `~`, and `@` syntax which is not supported by the parser in `cron-service` as this can vary
+between `crond` implementations). In brief, the grammar allows you to write the following:
 - A number between a certain lower and upper bound (*e.g.*: `0` or `34` or `15`).
 - A list of numbers (*e.g.*: `0,1,4,5`).
 - A number range (*e.g.*: `0-5`, which is short for `0,1,2,3,4,5`).
